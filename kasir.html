@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kasir UMKM Pro</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="kasir.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>🏪 Kasir Warung Raka</h2>
+    
+    <div id="daftar-menu"></div>
+
+    <div id="cart-area">
+        <p style="text-align:center; color:#999; font-style:italic;" id="empty-msg">Belum ada pesanan...</p>
+        <div id="list-pesanan"></div>
+    </div>
+
+    <label for="memberType" style="display:block; margin-top:15px; font-weight:bold; color:#555;">Tipe Pelanggan:</label>
+    <select id="memberType" onchange="updateTotal()">
+        <option value="REGULER">Reguler</option>
+        <option value="VIP">Member VIP (Disc 15%)</option>
+    </select>
+
+    <div class="total-box">
+        Total: <span id="displayTotal">Rp 0</span>
+        <div style="font-size: 0.5em; font-weight: normal; margin-top: 5px; opacity: 0.8;">*Termasuk Admin Rp 2.000</div>
+    </div>
+
+    <div class="action-buttons">
+        <button class="reset-btn" onclick="batalSemua()">❌ Batalkan Semua</button>
+        <button class="print-btn" onclick="cetakNota()">🖨️ Bayar & Cetak</button>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 20px; border-top: 5px solid #27ae60;">
+    <h2>📊 Laporan Penjualan</h2>
+    
+    <div class="report-stats">
+        <div class="stat-box">
+            <small>Total Omzet</small>
+            <div id="omzetHarian">Rp 0</div>
+        </div>
+        <div class="stat-box">
+            <small>Pelanggan</small>
+            <div id="jumlahPelanggan">0</div>
+        </div>
+    </div>
+
+<div style="display: flex; gap: 10px; margin-bottom: 10px;">
+    <button onclick="exportToCSV()" style="background-color: #27ae60; color: white; flex: 1;">📥 Download Excel (CSV)</button>
+    <button onclick="hapusSemuaLaporan()" style="background-color: #c0392b; color: white; flex: 1;">🗑️ Hapus Semua Laporan</button>
+</div>
+
+    <table id="tabel-laporan">
+        <thead>
+            <tr>
+                <th>Jam</th>
+                <th>Item</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody id="body-laporan">
+            </tbody>
+    </table>
+</div>
+
+<script src="kasir.js"></script>
+
+</body>
+</html>
